@@ -1,5 +1,4 @@
 import { Text } from '@gnosis.pm/safe-react-components'
-import React from 'react'
 import styled from 'styled-components'
 import { Line, SCard } from '../../styles/commonElements'
 import { formatNumber, formatPercentage } from '../../utils'

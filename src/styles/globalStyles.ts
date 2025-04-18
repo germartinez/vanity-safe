@@ -1,5 +1,3 @@
-import avertaBoldFont from '@gnosis.pm/safe-react-components/dist/fonts/averta-bold.woff2'
-import avertaFont from '@gnosis.pm/safe-react-components/dist/fonts/averta-normal.woff2'
 import { createGlobalStyle } from 'styled-components'
 
 const GlobalStyle = createGlobalStyle`
@@ -23,14 +21,6 @@ const GlobalStyle = createGlobalStyle`
     @media screen and (max-width: 950px) {
       padding: 10px;
     }
-  }
-
-  @font-face {
-    font-family: 'Averta';
-    font-display: swap;
-    src: local('Averta'), local('Averta Bold'),
-    url(${avertaFont}) format('woff2'),
-    url(${avertaBoldFont}) format('woff');
   }
 `
 
