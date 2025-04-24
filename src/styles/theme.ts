@@ -2,23 +2,6 @@ import { createTheme } from '@mui/material/styles'
 
 const theme = createTheme({
   components: {
-    MuiAppBar: {
-      styleOverrides: {
-        root: {
-          boxShadow: 'none',
-          background: 'transparent',
-          position: 'static',
-        },
-      },
-    },
-    MuiToolbar: {
-      styleOverrides: {
-        root: {
-          padding: '16px !important',
-          minHeight: '0',
-        },
-      },
-    },
     MuiPaper: {
       styleOverrides: {
         root: {
@@ -103,29 +86,6 @@ const theme = createTheme({
         },
       },
     },
-    MuiToggleButtonGroup: {
-      styleOverrides: {
-        root: {
-          '& .MuiToggleButton-root': {
-            color: 'var(--color-text)',
-            textTransform: 'none',
-            padding: 'var(--space-2) var(--space-4)',
-            '& .Mui-selected': {
-              bgcolor: 'primary.main',
-            },
-          },
-        },
-      },
-    },
-    MuiTabs: {
-      styleOverrides: {
-        root: {
-          '& .MuiTabs-indicator': {
-            display: 'none',
-          },
-        },
-      },
-    },
     MuiFormControlLabel: {
       styleOverrides: {
         root: {
@@ -150,12 +110,21 @@ const theme = createTheme({
           '&:focus': {
             border: 'none',
           },
+          '&.Mui-disabled': {
+            '& .MuiInputBase-input': {
+              color: 'inherit',
+              WebkitTextFillColor: 'inherit',
+            },
+          },
         }),
-        disabled: {
-          color: 'red !important',
+      },
+    },
+    MuiTextField: {
+      styleOverrides: {
+        root: {
           '& .MuiInputBase-input': {
-            color: 'red !important',
-            WebkitTextFillColor: 'red !important',
+            fontSize: '16px',
+            fontFamily: 'monospace',
           },
         },
       },
@@ -204,13 +173,19 @@ const theme = createTheme({
     fontFamily: 'inherit',
   },
   palette: {
+    primary: {
+      main: '#38BDF8',
+    },
+    secondary: {
+      main: '#EEEEEE',
+    },
     text: {
       primary: '#212121',
       secondary: '#757575',
       disabled: '#BDBDBD',
     },
     background: {
-      default: '#EEEEEE',
+      default: '#2E3440',
       paper: '#FFFFFF',
     },
     grey: {

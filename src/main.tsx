@@ -1,15 +1,15 @@
-import { theme } from '@gnosis.pm/safe-react-components'
+import CssBaseline from '@mui/material/CssBaseline'
+import { ThemeProvider } from '@mui/material/styles'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ThemeProvider } from 'styled-components'
-import App from './App.tsx'
-import './index.css'
-import GlobalStyle from './styles/globalStyles.ts'
+import App from './components/App'
+import './styles/global.css'
+import theme from './styles/theme'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ThemeProvider theme={theme}>
-      <GlobalStyle />
+      <CssBaseline />
       <App />
     </ThemeProvider>
   </StrictMode>,

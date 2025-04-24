@@ -23,12 +23,12 @@ body {
 }
 
 h1 {
-  font-size: 48px !important;
+  font-size: 36px !important;
   font-weight: 700 !important;
 }
 
 h2 {
-  font-size: 32px !important;
+  font-size: 28px !important;
   font-weight: 700 !important;
 }
 
@@ -40,11 +40,6 @@ h3 {
 h4 {
   font-size: 20px !important;
   font-weight: 700 !important;
-}
-
-p {
-  margin-bottom: 1rem;
-  font-size: 1rem;
 }
 
 a {
