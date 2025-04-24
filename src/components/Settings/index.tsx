@@ -140,11 +140,6 @@ const Settings = ({
           <Stack spacing={1}>
             <Stack spacing={0}>
               <Typography>Account signers</Typography>
-              {errors.owners && (
-                <Typography color="error" variant="caption">
-                  {errors.owners.message}
-                </Typography>
-              )}
             </Stack>
             {fields.map((_field, index) => (
               <SignerRow
