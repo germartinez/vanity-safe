@@ -1,0 +1,154 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (@media (prefers-color-scheme: dark));
+
+@theme inline {
+  --font-sans: 'Helvetica Neue', sans-serif;
+  --color-page: var(--page);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+:root {
+  /* How far the cards travel on load: a full screen, so they start out of sight below it */
+  --scroll-in: 100svh;
+  color-scheme: light dark;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.746 0.16 232.661);
+  --primary-foreground: oklch(0.145 0 0);
+  --secondary: oklch(0.948 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.9 0.004 260);
+  --input: oklch(0.87 0.004 260);
+  --ring: oklch(0.746 0.16 232.661);
+  --radius: 0.25rem;
+  --page: oklch(0.975 0.002 250);
+  /* The background's dots: still at rest, growing and shrinking while work runs */
+  --bg-dot: color-mix(in oklch, var(--foreground) 9%, transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.22 0.012 260);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.22 0.012 260);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.746 0.16 232.661);
+    --primary-foreground: oklch(0.145 0 0);
+    --secondary: oklch(0.27 0.012 260);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.27 0.012 260);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.27 0.012 260);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: oklch(0.746 0.16 232.661);
+    --page: oklch(0.13 0.008 250);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-page text-foreground leading-relaxed tabular-nums;
+  }
+  html {
+    @apply font-sans;
+    /* No rubber-band bounce past the top or bottom: it drags the whole page, the sticky
+       title column included, so the title would move */
+    overscroll-behavior-y: none;
+  }
+  /* Tailwind v4 leaves buttons with the default arrow; anything clickable gets the hand.
+     In the base layer, so a utility like cursor-not-allowed or cursor-wait still wins */
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  [role='checkbox']:not([data-disabled]),
+  /* A checkbox's label toggles it too */
+  [role='checkbox']:not(:disabled) ~ label,
+  [role='radio']:not(:disabled),
+  [role='option']:not([data-disabled]),
+  [role='menuitem']:not([data-disabled]),
+  summary,
+  a[href] {
+    cursor: pointer;
+  }
+}
+
+@theme {
+  /* Page load: the cards rise from below the screen into place. The background and the
+     title column stay still, and <main> clips the overflow so the page doesn't grow */
+  --animate-scroll-in: scroll-in 2s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+
+  @keyframes scroll-in {
+    from {
+      transform: translateY(var(--scroll-in));
+    }
+  }
+
+  /* The title's letters as they lock in: a blue glow that settles to their own color */
+  --animate-letter-lock: letter-lock 750ms ease-out;
+
+  @keyframes letter-lock {
+    from {
+      color: var(--primary);
+      text-shadow: 0 0 28px color-mix(in oklch, var(--primary) 75%, transparent);
+    }
+  }
+
+  /* A just-found address: starts bright, settles to its resting tint */
+  --animate-found-flash: found-flash 1.8s ease-out;
+
+  @keyframes found-flash {
+    from {
+      background-color: color-mix(in oklch, var(--primary) 26%, transparent);
+      box-shadow: 0 0 0 4px color-mix(in oklch, var(--primary) 30%, transparent);
+    }
+  }
+}
+
+/* ——— Cards ———
+   Near-square, nearly solid, borderless panels.
+   Unlayered, so they win over the cards' own rounded-* utilities. */
+.glass-card {
+  border-radius: 3px;
+  background: color-mix(in oklch, var(--card) 88%, transparent);
+  backdrop-filter: blur(6px);
+}
