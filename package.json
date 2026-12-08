@@ -1,41 +1,68 @@
 {
-  "name": "vanity-safe",
+  "name": "hexflex",
   "private": true,
   "version": "0.1.0",
   "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
   "scripts": {
     "dev": "vite",
+    "build:wasm": "asc assembly/search.ts -O3 --runtime stub --noAssert -o src/search/cpu/search.wasm",
     "build": "tsc -b && vite build",
-    "lint": "eslint .",
     "preview": "vite preview",
-    "format": "prettier --write \"src/**/*.{js,jsx,ts,tsx,json,css,scss,md}\""
+    "typecheck": "tsc -b",
+    "lint": "oxlint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm run test:run",
+    "prepare": "simple-git-hooks"
   },
   "dependencies": {
-    "@emotion/react": "^11.14.0",
-    "@emotion/styled": "^11.14.0",
-    "@mui/icons-material": "^7.0.2",
-    "@mui/material": "^7.0.2",
+    "@noble/hashes": "^1.8.0",
+    "@rainbow-me/rainbowkit": "^2.2.11",
+    "@safe-global/safe-deployments": "1.37.68",
+    "@tanstack/react-query": "^5.108.7",
+    "@web3icons/common": "^0.11.57",
+    "@web3icons/core": "4.0.62",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.5.2",
     "ethereum-blockies-base64": "^1.0.2",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
-    "react-hook-form": "^7.55.0",
-    "viem": "^2.27.2",
-    "zustand": "^5.0.3"
+    "lucide-react": "^1.90.0",
+    "radix-ui": "^1.8.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.93.0",
+    "uqr": "0.1.3",
+    "viem": "^2.58.13",
+    "wagmi": "^2.19.5",
+    "zustand": "^5.1.0"
   },
   "devDependencies": {
-    "@eslint/js": "^9.24.0",
-    "@types/react": "^19.1.2",
-    "@types/react-dom": "^19.1.2",
-    "@vitejs/plugin-react": "^4.4.0",
-    "eslint": "^9.24.0",
-    "eslint-plugin-react-hooks": "^5.2.0",
-    "eslint-plugin-react-refresh": "^0.4.19",
-    "gh-pages": "^6.3.0",
-    "globals": "^16.0.0",
-    "prettier": "^3.5.3",
-    "typescript": "~5.8.3",
-    "typescript-eslint": "^8.30.1",
-    "vite": "^6.3.1"
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@webgpu/types": "^0.1.74",
+    "assemblyscript": "^0.28.21",
+    "lint-staged": "^17.7.0",
+    "oxlint": "^1.97.0",
+    "prettier": "^3.10.2",
+    "shadcn": "^4.24.1",
+    "simple-git-hooks": "^2.14.0",
+    "tailwindcss": "^4.3.5",
+    "tw-animate-css": "^1.4.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
   },
-  "packageManager": "pnpm@10.8.1"
+  "simple-git-hooks": {
+    "pre-commit": "npx lint-staged"
+  },
+  "lint-staged": {
+    "*": "prettier --write --ignore-unknown"
+  }
 }

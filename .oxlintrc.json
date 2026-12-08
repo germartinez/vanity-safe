@@ -1,0 +1,215 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc"],
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "warn",
+    "react/only-export-components": [
+      "warn",
+      {
+        "allowConstantExport": true
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["src/components/ui/**"],
+      "rules": {
+        "react/only-export-components": "off"
+      }
+    },
+    {
+      "files": ["src/safe/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@/app/*",
+                  "@/features/*",
+                  "@/wallet",
+                  "@/wallet/*",
+                  "@/components/*",
+                  "@/hooks/*",
+                  "@/stores/*",
+                  "@/account/*",
+                  "@/search/*"
+                ],
+                "message": "safe/ is the bottom layer: no UI, stores or search"
+              }
+            ],
+            "paths": [
+              {
+                "name": "react",
+                "message": "safe/ is the bottom layer: no UI, stores or search"
+              },
+              {
+                "name": "react-dom",
+                "message": "safe/ is the bottom layer: no UI, stores or search"
+              },
+              {
+                "name": "react-hook-form",
+                "message": "safe/ is the bottom layer: no UI, stores or search"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/account/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@/app/*",
+                  "@/features/*",
+                  "@/wallet",
+                  "@/wallet/*",
+                  "@/components/*",
+                  "@/hooks/*",
+                  "@/stores/*",
+                  "@/search/*"
+                ],
+                "message": "account/ only builds on safe/ and lib/"
+              }
+            ],
+            "paths": [
+              {
+                "name": "react",
+                "message": "account/ only builds on safe/ and lib/"
+              },
+              {
+                "name": "react-dom",
+                "message": "account/ only builds on safe/ and lib/"
+              },
+              {
+                "name": "react-hook-form",
+                "message": "account/ only builds on safe/ and lib/"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/search/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@/app/*",
+                  "@/features/*",
+                  "@/wallet",
+                  "@/wallet/*",
+                  "@/components/*",
+                  "@/hooks/*",
+                  "@/stores/*"
+                ],
+                "message": "search/ runs without the UI and reports through callbacks"
+              }
+            ],
+            "paths": [
+              {
+                "name": "react",
+                "message": "search/ runs without the UI and reports through callbacks"
+              },
+              {
+                "name": "react-dom",
+                "message": "search/ runs without the UI and reports through callbacks"
+              },
+              {
+                "name": "react-hook-form",
+                "message": "search/ runs without the UI and reports through callbacks"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/lib/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@/app/*",
+                  "@/features/*",
+                  "@/wallet",
+                  "@/wallet/*",
+                  "@/components/*",
+                  "@/hooks/*",
+                  "@/stores/*",
+                  "@/account/*",
+                  "@/search/*",
+                  "@/safe/*"
+                ],
+                "message": "lib/ holds general helpers that know nothing about the app"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/components/**", "src/stores/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@/app/*", "@/features/*", "@/wallet", "@/wallet/*"],
+                "message": "Shared code can't depend on a feature, the wallet or the app"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/features/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@/app/*", "@/features/*"],
+                "message": "Features don't import each other; share through stores/, components/ or account/"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/wallet/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@/app/*", "@/features/*"],
+                "message": "The wallet can't depend on a feature or the app"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "ignorePatterns": ["assembly/**"]
+}
