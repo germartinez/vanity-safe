@@ -85,9 +85,3 @@ Prettier formats the code. It runs automatically:
   enable format on save.
 
 `npm run format` formats everything by hand.
-
-## Deployment
-
-Every push to `main` runs CI and deploys `dist/` to GitHub Pages
-(Settings → Pages → Source: **GitHub Actions**). Production builds use the
-`/vanity-safe/` base path to match the Pages URL.
