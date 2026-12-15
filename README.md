@@ -88,6 +88,6 @@ Prettier formats the code. It runs automatically:
 
 ## Deployment
 
-Every push to `master` runs CI and deploys `dist/` to GitHub Pages
+Every push to `main` runs CI and deploys `dist/` to GitHub Pages
 (Settings → Pages → Source: **GitHub Actions**). Production builds use the
 `/vanity-safe/` base path to match the Pages URL.
