@@ -123,16 +123,6 @@
     }
   }
 
-  /* The title's letters as they lock in: a blue glow that settles to their own color */
-  --animate-letter-lock: letter-lock 750ms ease-out;
-
-  @keyframes letter-lock {
-    from {
-      color: var(--primary);
-      text-shadow: 0 0 28px color-mix(in oklch, var(--primary) 75%, transparent);
-    }
-  }
-
   /* A just-found address: starts bright, settles to its resting tint */
   --animate-found-flash: found-flash 1.8s ease-out;
 
